@@ -1,8 +1,9 @@
 .header {
-  background: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--bg-surface);
+  box-shadow: 0 2px 4px var(--shadow);
   padding: 20px 0;
   margin-bottom: 40px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .header-content {
@@ -15,13 +16,13 @@
 }
 
 .header-left h1 {
-  color: #2c3e50;
+  color: var(--text-primary);
   font-size: 2rem;
   margin: 0;
 }
 
 .subtitle {
-  color: #7f8c8d;
+  color: var(--text-muted);
   font-size: 1rem;
   margin: 0;
 }
@@ -37,7 +38,7 @@
 }
 
 .welcome-text {
-  color: #2c3e50;
+  color: var(--text-primary);
   font-weight: 500;
   display: block;
   margin-bottom: 5px;
@@ -50,7 +51,7 @@
 }
 
 .role-badge {
-  background: #3498db;
+  background: var(--accent);
   color: white;
   padding: 2px 8px;
   border-radius: 12px;
@@ -69,21 +70,38 @@
 }
 
 .btn-primary {
-  background-color: #3498db;
+  background-color: var(--accent);
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: #2980b9;
+  background-color: var(--accent-hover);
 }
 
 .btn-secondary {
-  background-color: #95a5a6;
+  background-color: var(--btn-secondary-bg);
   color: white;
 }
 
 .btn-secondary:hover {
-  background-color: #7f8c8d;
+  background-color: var(--btn-secondary-hover);
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px 10px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (max-width: 768px) {
@@ -92,11 +110,11 @@
     gap: 15px;
     text-align: center;
   }
-  
+
   .user-info {
     text-align: center;
   }
-  
+
   .user-roles {
     justify-content: center;
   }

@@ -16,12 +16,24 @@
           </span>
         </div>
       </div>
+      <button
+        class="theme-toggle"
+        data-testid="theme-toggle"
+        [attr.aria-label]="themeService.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+        (click)="themeService.toggle()"
+      >{{ themeService.isDark ? '☀️' : '🌙' }}</button>
       <button class="btn btn-secondary" (click)="logout()">
         Logout
       </button>
     </div>
 
     <div class="header-right" *ngIf="!isLoggedIn">
+      <button
+        class="theme-toggle"
+        data-testid="theme-toggle"
+        [attr.aria-label]="themeService.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+        (click)="themeService.toggle()"
+      >{{ themeService.isDark ? '☀️' : '🌙' }}</button>
       <button class="btn btn-primary" (click)="login()">
         Login
       </button>
